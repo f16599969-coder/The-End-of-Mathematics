@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en" data-view="home" data-version="@@VERSION@@">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#06080d">
+<meta name="description" content="A red sail, an upside-down lighthouse and six interactive worlds built from mathematics.">
+<meta name="color-scheme" content="dark">
+<title>The End of Mathematics Ⅱ · The Other Side</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle r='24' cy='24' cx='24' fill='%2309090d'/%3E%3Cg fill='none' stroke='%23e3bb7a' stroke-width='1.15'%3E%3Cellipse cx='24' cy='24' rx='20' ry='9'/%3E%3Cellipse cx='24' cy='24' rx='9' ry='20'/%3E%3Cellipse cx='24' cy='24' rx='9' ry='20' transform='rotate(45 24 24)'/%3E%3Cellipse cx='24' cy='24' rx='9' ry='20' transform='rotate(135 24 24)'/%3E%3C/g%3E%3C/svg%3E">
+<style>@@CSS@@</style>
+</head>
+<body>
+<!-- The End of Mathematics II / f16599969-coder | @@REPOSITORY@@ | Noncommercial use only. Commercial licensing requires prior written permission. -->
+<div id="frame" aria-hidden="true">
+ <img id="still" alt="" fetchpriority="high" src="@@FOYER@@">
+ <canvas id="live" width="16" height="9"></canvas>
+ <video id="feature" playsinline preload="none" data-film=""></video>
+ <video id="overture" playsinline preload="none"></video>
+ <div id="shutter"></div>
+</div>
+<main id="foyer">
+ <header class="mast">
+  <div class="mark"><span class="sigil"></span><div>Art Museum<small>VOLUME　02</small></div></div>
+  <nav>
+   <a class="change-language" href="@@LANG@@" hreflang="zh-CN" aria-label="切换到中文">中文</a>
+   <button type="button" class="navbtn" data-do="photos" aria-label="Saved views" title="Saved views  B"><i data-glyph="bookmark"></i><span>Saved views</span></button>
+   <button type="button" class="navbtn" data-do="prints" aria-label="Prints" title="Prints"><i data-glyph="gallery"></i><span>Prints</span></button>
+   <button type="button" class="navbtn" data-do="guide" aria-label="Guide" title="Guide  ?"><i data-glyph="guide"></i><span>Guide</span></button>
+   <s></s>
+   <button type="button" class="ico speaker" data-do="sound" title="Mute  M" aria-label="Mute"><i data-glyph="sound"></i></button>
+   <button type="button" class="ico size" data-do="full" title="Fullscreen  F" aria-label="Fullscreen"><i data-glyph="full"></i></button>
+  </nav>
+ </header>
+ <section class="invitation">
+  <div class="eyebrow" lang="en">The End of Mathematics Ⅱ</div>
+  <h1>The Other Side</h1>
+  <p>Follow a red sail to a lighthouse in the sky.</p>
+  <div class="entrance">
+   <button type="button" class="pill bright" data-do="show" title="Live screening  N"><i data-glyph="play"></i><span>Live screening</span><small>05:36</small></button>
+   <button type="button" class="pill" data-do="film"><i data-glyph="movie"></i><span>Film</span><small>4K</small></button>
+  </div>
+  <p id="gpuNote" hidden></p>
+ </section>
+ <section id="shelf" aria-labelledby="floor">
+  <div class="floorhead"><h2 id="floor">Explore</h2><small lang="en">07 – 12</small><b></b>
+    <a href="@@CONTACT@@" class="outline rights" data-do="licensing" target="_blank" rel="noopener">Licensing</a>
+    <button type="button" class="outline" data-do="arcade" title="Waterfront  G"><i data-glyph="port"></i>Waterfront</button>
+  </div>
+  <div class="grid" id="cards"></div>
+ </section>
+</main>
+<section id="session" hidden>
+ <div id="surface" tabindex="-1" role="application" aria-label="Scene. Use the mouse or keyboard to explore."></div>
+ <div id="headbar" class="chrome">
+  <div class="group">
+   <button class="ico circle" data-do="back" aria-label="Back" title="Back  Esc"><i data-glyph="back"></i></button>
+   <button id="ident" data-do="chapters" title="Galleries"><small></small><span></span><i data-glyph="down"></i></button>
+   <span id="source"></span>
+  </div>
+  <div class="group utility">
+   <button class="ico only-lab" data-do="info" title="Field notes  I" aria-label="Field notes"><i data-glyph="book"></i></button>
+   <button class="ico" data-do="guide" title="Guide  ?" aria-label="Guide"><i data-glyph="guide"></i></button>
+   <button class="ico" data-do="hide" title="Hide controls  H" aria-label="Hide controls"><i data-glyph="clear"></i></button>
+   <button class="ico speaker" data-do="sound" title="Mute  M" aria-label="Mute"><i data-glyph="sound"></i></button>
+   <button class="ico size" data-do="full" title="Fullscreen  F" aria-label="Fullscreen"><i data-glyph="full"></i></button>
+  </div>
+ </div>
+ <div id="waymark" hidden aria-hidden="true">
+   <div><span id="where"></span><b id="vista"></b><span id="remark"></span></div>
+ </div>
+ <aside id="deck" hidden aria-label="Interactive controls"></aside>
+ <div id="labFoot" class="chrome foot">
+   <div class="group darkbar">
+    <button class="ico" data-do="prev" title="Previous gallery  ←" aria-label="Previous gallery"><i data-glyph="prev"></i></button>
+    <button class="ico transport" data-do="toggle" title="Pause  Space" aria-label="Pause"><i data-glyph="pause"></i></button>
+    <button class="ico" data-do="next" title="Next gallery  →" aria-label="Next gallery"><i data-glyph="next"></i></button>
+    <s></s>
+    <button class="ico" data-do="reset" title="Reset  R" aria-label="Reset"><i data-glyph="reset"></i></button>
+    <button class="ico" data-do="camera" title="Capture and save  C" aria-label="Capture and save"><i data-glyph="camera"></i></button>
+    <button class="ico" data-do="clip" title="Record a clip  V" aria-label="Record a clip"><i data-glyph="clip"></i></button>
+    <button class="ico" data-do="photos" title="Saved views  B" aria-label="Saved views"><i data-glyph="bookmark"></i></button>
+    <button class="ico" data-do="settings" title="Settings" aria-label="Settings"><i data-glyph="gear"></i></button>
+   </div>
+   <span id="gesture"></span>
+   <button class="tune darkbar" data-do="panel" title="Control panel  P" aria-label="Control panel"><i data-glyph="tune"></i><span>Controls</span></button>
+ </div>
+ <div id="skyChart" hidden class="chrome"></div>
+ <div id="pierFoot" class="chrome foot" hidden>
+   <div class="group darkbar" id="pierTools">
+     <button id="sunrise" data-do="tideTime" title="Day or night  T"><i data-glyph="sun"></i><span>Sunrise</span></button>
+     <button data-do="overlook" title="View all six gates  K" id="birdsEye"><i data-glyph="chart"></i><span>Overview</span></button>
+     <s></s>
+     <button class="ico" data-do="pierReset" title="Recenter  R" aria-label="Recenter"><i data-glyph="reset"></i></button>
+     <button class="ico" data-do="pierPause" id="letTide" title="Pause  Space" aria-label="Pause"><i data-glyph="pause"></i></button>
+     <button class="ico" data-do="pierShot" title="Take a photo  C" aria-label="Take a photo"><i data-glyph="camera"></i></button>
+     <button class="ico" data-do="settings" title="Settings" aria-label="Settings"><i data-glyph="gear"></i></button>
+   </div>
+   <div class="group darkbar" id="berth">
+     <button class="ico" data-do="pierPrev" title="Previous gate  ←" aria-label="Previous gate"><i data-glyph="left"></i></button>
+     <button id="through" data-do="archEnter" title="Enter gallery  Enter"><small>07</small><span>Tides Above</span><em>Enter</em></button>
+     <button class="ico" data-do="pierNext" title="Next gate  →" aria-label="Next gate"><i data-glyph="right"></i></button>
+   </div>
+   <button class="tune darkbar" id="pierHints" data-do="pierHelp"><i data-glyph="hand"></i><span>Tap to sail · Drag to look</span></button>
+ </div>
+ <div id="playFoot" class="chrome foot">
+   <div id="scrub">
+     <div id="rail"><div id="elapsed"></div><div id="ticks"></div><div id="bead"></div></div>
+     <input type="range" aria-label="Playback position" id="time" min="0" max="336" value="0" step="0.016666667">
+     <div id="cursor" hidden><div id="peek"></div><output></output></div>
+   </div>
+   <div class="row">
+    <div class="group">
+     <button class="ico" data-do="prev" title="Previous chapter  ←" aria-label="Previous chapter"><i data-glyph="prev"></i></button>
+     <button class="ico transport" data-do="toggle" title="Pause  Space" aria-label="Pause"><i data-glyph="pause"></i></button>
+     <button class="ico" data-do="next" title="Next chapter  →" aria-label="Next chapter"><i data-glyph="next"></i></button>
+     <span class="digits"><time id="now">00:00</time><span> / </span><time id="end">05:36</time></span>
+    </div>
+    <div class="group right">
+     <button class="barbtn" data-do="hand" title="Explore this frame"><i data-glyph="hand"></i><span>Take control</span></button>
+     <button class="ico" data-do="camera" title="Capture and save  C" aria-label="Capture and save"><i data-glyph="camera"></i></button>
+     <button class="ico" data-do="clip" title="Record a clip  V" aria-label="Record a clip"><i data-glyph="clip"></i></button>
+     <button class="ico" data-do="loop" title="Loop  L" aria-label="Loop"><i data-glyph="repeat"></i></button>
+     <button class="ico" data-do="settings" title="Settings" aria-label="Settings"><i data-glyph="gear"></i></button>
+    </div>
+   </div>
+ </div>
+ <button id="resume" class="circle" data-do="toggle" aria-label="Play again" hidden><i data-glyph="replay"></i></button>
+ <button id="held" hidden data-do="endCapture" aria-label="Stop recording"></button>
+ <button id="paused" data-do="toggle" aria-label="Resume" hidden><i data-glyph="play"></i></button>
+ <div id="ripple" aria-hidden="true"></div>
+</section>
+<div id="threshold" style="opacity:0" aria-hidden="true"></div>
+<div id="veil" hidden>
+ <div class="sigil"></div>
+ <div><span id="waiting">Preparing the gallery</span><small id="waitCount"></small></div>
+ <progress id="bar" max="1"></progress>
+ <button class="bare" data-do="cancel">Back</button>
+</div>
+<dialog id="panel" tabindex="-1" aria-labelledby="modalTitle"><div id="inside"></div></dialog>
+<div id="toast" hidden role="status" aria-live="polite"></div>
+<noscript>Enable JavaScript or download the 4K film.</noscript>
+<script type="text/plain" id="effects">@@EFFECTS@@</script>
+<script type="text/plain" id="track">@@SCORE@@</script>
+<script type="text/plain" id="program">@@STAGE@@</script>
+<script type="application/json" id="atlases">@@ATLASES@@</script>
+<script type="application/json" id="stills">@@IMAGES@@</script>
+<script>@@PLAYER@@</script>
+</body>
+</html>

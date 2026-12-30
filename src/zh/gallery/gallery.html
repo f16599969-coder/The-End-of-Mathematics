@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN" data-view="home" data-version="@@VERSION@@">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#06080d">
+<meta name="description" content="一艘红帆船，一座倒悬的白灯塔。走进六个由数学和代码生成的世界。">
+<meta name="color-scheme" content="dark">
+<title>数学的尽头 Ⅱ · 世界的另一面</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle r='24' cy='24' cx='24' fill='%2309090d'/%3E%3Cg fill='none' stroke='%23e3bb7a' stroke-width='1.15'%3E%3Cellipse cx='24' cy='24' rx='20' ry='9'/%3E%3Cellipse cx='24' cy='24' rx='9' ry='20'/%3E%3Cellipse cx='24' cy='24' rx='9' ry='20' transform='rotate(45 24 24)'/%3E%3Cellipse cx='24' cy='24' rx='9' ry='20' transform='rotate(135 24 24)'/%3E%3C/g%3E%3C/svg%3E">
+<style>@@CSS@@</style>
+</head>
+<body>
+<!-- The End of Mathematics II / f16599969-coder | @@REPOSITORY@@ | Noncommercial use only. Commercial licensing requires prior written permission. -->
+<div id="frame" aria-hidden="true">
+ <img id="still" alt="" fetchpriority="high" src="@@FOYER@@">
+ <canvas id="live" width="16" height="9"></canvas>
+ <video id="feature" playsinline preload="none" data-film=""></video>
+ <video id="overture" playsinline preload="none"></video>
+ <div id="shutter"></div>
+</div>
+<main id="foyer">
+ <header class="mast">
+  <div class="mark"><span class="sigil"></span><div>数字艺术馆<small>VOLUME　02</small></div></div>
+  <nav>
+   <a class="change-language" href="@@LANG@@" hreflang="en" aria-label="Switch to English">EN</a>
+   <button type="button" class="navbtn" data-do="photos" aria-label="我的机位" title="我的机位  B"><i data-glyph="bookmark"></i><span>我的机位</span></button>
+   <button type="button" class="navbtn" data-do="prints" aria-label="壁纸馆" title="壁纸馆"><i data-glyph="gallery"></i><span>壁纸馆</span></button>
+   <button type="button" class="navbtn" data-do="guide" aria-label="观展指南" title="观展指南  ?"><i data-glyph="guide"></i><span>观展指南</span></button>
+   <s></s>
+   <button type="button" class="ico speaker" data-do="sound" title="静音  M" aria-label="静音"><i data-glyph="sound"></i></button>
+   <button type="button" class="ico size" data-do="full" title="全屏  F" aria-label="全屏"><i data-glyph="full"></i></button>
+  </nav>
+ </header>
+ <section class="invitation">
+  <div class="eyebrow" lang="en">The End of Mathematics</div>
+  <h1>数学的尽头<span>Ⅱ</span></h1>
+  <p>世界的另一面</p>
+  <div class="entrance">
+   <button type="button" class="pill bright" data-do="show" title="全屏连映  N"><i data-glyph="play"></i><span>全屏连映</span><small>05:36</small></button>
+   <button type="button" class="pill" data-do="film"><i data-glyph="movie"></i><span>观看影片</span><small>4K</small></button>
+  </div>
+  <p id="gpuNote" hidden></p>
+ </section>
+ <section id="shelf" aria-labelledby="floor">
+  <div class="floorhead"><h2 id="floor">自由参观</h2><small lang="en">Select a gallery</small><b></b>
+    <a href="@@CONTACT@@" class="outline rights" data-do="licensing" target="_blank" rel="noopener">商业授权</a>
+    <button type="button" class="outline" data-do="arcade" title="漫游大厅  G"><i data-glyph="port"></i>漫游大厅</button>
+  </div>
+  <div class="grid" id="cards"></div>
+ </section>
+</main>
+<section id="session" hidden>
+ <div id="surface" tabindex="-1" role="application" aria-label="画面，可用鼠标或键盘控制"></div>
+ <div id="headbar" class="chrome">
+  <div class="group">
+   <button class="ico circle" data-do="back" aria-label="返回" title="返回  Esc"><i data-glyph="back"></i></button>
+   <button id="ident" data-do="chapters" title="切换展厅"><small></small><span></span><i data-glyph="down"></i></button>
+   <span id="source"></span>
+  </div>
+  <div class="group utility">
+   <button class="ico only-lab" data-do="info" title="展厅手记  I" aria-label="展厅手记"><i data-glyph="book"></i></button>
+   <button class="ico" data-do="guide" title="观展指南  ?" aria-label="观展指南"><i data-glyph="guide"></i></button>
+   <button class="ico" data-do="hide" title="隐藏界面  H" aria-label="隐藏界面"><i data-glyph="clear"></i></button>
+   <button class="ico speaker" data-do="sound" title="静音  M" aria-label="静音"><i data-glyph="sound"></i></button>
+   <button class="ico size" data-do="full" title="全屏  F" aria-label="全屏"><i data-glyph="full"></i></button>
+  </div>
+ </div>
+ <div id="waymark" hidden aria-hidden="true">
+   <div><span id="where"></span><b id="vista"></b><span id="remark"></span></div>
+ </div>
+ <aside id="deck" hidden aria-label="互动控制"></aside>
+ <div id="labFoot" class="chrome foot">
+   <div class="group darkbar">
+    <button class="ico" data-do="prev" title="上一厅  ←" aria-label="上一厅"><i data-glyph="prev"></i></button>
+    <button class="ico transport" data-do="toggle" title="暂停  空格" aria-label="暂停"><i data-glyph="pause"></i></button>
+    <button class="ico" data-do="next" title="下一厅  →" aria-label="下一厅"><i data-glyph="next"></i></button>
+    <s></s>
+    <button class="ico" data-do="reset" title="重置  R" aria-label="重置"><i data-glyph="reset"></i></button>
+    <button class="ico" data-do="camera" title="拍照与收藏  C" aria-label="拍照与收藏"><i data-glyph="camera"></i></button>
+    <button class="ico" data-do="clip" title="做短片  V" aria-label="做短片"><i data-glyph="clip"></i></button>
+    <button class="ico" data-do="photos" title="我的机位  B" aria-label="我的机位"><i data-glyph="bookmark"></i></button>
+    <button class="ico" data-do="settings" title="放映设置" aria-label="放映设置"><i data-glyph="gear"></i></button>
+   </div>
+   <span id="gesture"></span>
+   <button class="tune darkbar" data-do="panel" title="调节面板  P" aria-label="调节面板"><i data-glyph="tune"></i><span>调节</span></button>
+ </div>
+ <div id="skyChart" hidden class="chrome"></div>
+ <div id="pierFoot" class="chrome foot" hidden>
+   <div class="group darkbar" id="pierTools">
+     <button id="sunrise" data-do="tideTime" title="切换昼夜  T"><i data-glyph="sun"></i><span>日出</span></button>
+     <button data-do="overlook" title="俯瞰六扇门  K" id="birdsEye"><i data-glyph="chart"></i><span>俯瞰</span></button>
+     <s></s>
+     <button class="ico" data-do="pierReset" title="归位  R" aria-label="归位"><i data-glyph="reset"></i></button>
+     <button class="ico" data-do="pierPause" id="letTide" title="暂停  空格" aria-label="暂停"><i data-glyph="pause"></i></button>
+     <button class="ico" data-do="pierShot" title="拍照  C" aria-label="拍照"><i data-glyph="camera"></i></button>
+     <button class="ico" data-do="settings" title="放映设置" aria-label="放映设置"><i data-glyph="gear"></i></button>
+   </div>
+   <div class="group darkbar" id="berth">
+     <button class="ico" data-do="pierPrev" title="上一扇门  ←" aria-label="上一扇门"><i data-glyph="left"></i></button>
+     <button id="through" data-do="archEnter" title="进入展厅  Enter"><small>07</small><span>天海倒悬</span><em>进入</em></button>
+     <button class="ico" data-do="pierNext" title="下一扇门  →" aria-label="下一扇门"><i data-glyph="right"></i></button>
+   </div>
+   <button class="tune darkbar" id="pierHints" data-do="pierHelp"><i data-glyph="hand"></i><span>点水放船　·　拖动环顾</span></button>
+ </div>
+ <div id="playFoot" class="chrome foot">
+   <div id="scrub">
+     <div id="rail"><div id="elapsed"></div><div id="ticks"></div><div id="bead"></div></div>
+     <input type="range" aria-label="放映进度" id="time" min="0" max="336" value="0" step="0.016666667">
+     <div id="cursor" hidden><div id="peek"></div><output></output></div>
+   </div>
+   <div class="row">
+    <div class="group">
+     <button class="ico" data-do="prev" title="上一章  ←" aria-label="上一章"><i data-glyph="prev"></i></button>
+     <button class="ico transport" data-do="toggle" title="暂停  空格" aria-label="暂停"><i data-glyph="pause"></i></button>
+     <button class="ico" data-do="next" title="下一章  →" aria-label="下一章"><i data-glyph="next"></i></button>
+     <span class="digits"><time id="now">00:00</time><span> / </span><time id="end">05:36</time></span>
+    </div>
+    <div class="group right">
+     <button class="barbtn" data-do="hand" title="进入这个画面"><i data-glyph="hand"></i><span>接管镜头</span></button>
+     <button class="ico" data-do="camera" title="拍照与收藏  C" aria-label="拍照与收藏"><i data-glyph="camera"></i></button>
+     <button class="ico" data-do="clip" title="做短片  V" aria-label="做短片"><i data-glyph="clip"></i></button>
+     <button class="ico" data-do="loop" title="循环  L" aria-label="循环"><i data-glyph="repeat"></i></button>
+     <button class="ico" data-do="settings" title="放映设置" aria-label="放映设置"><i data-glyph="gear"></i></button>
+    </div>
+   </div>
+ </div>
+ <button id="resume" class="circle" data-do="toggle" aria-label="重新播放" hidden><i data-glyph="replay"></i></button>
+ <button id="held" hidden data-do="endCapture" aria-label="结束录制"></button>
+ <button id="paused" data-do="toggle" aria-label="继续放映" hidden><i data-glyph="play"></i></button>
+ <div id="ripple" aria-hidden="true"></div>
+</section>
+<div id="threshold" style="opacity:0" aria-hidden="true"></div>
+<div id="veil" hidden>
+ <div class="sigil"></div>
+ <div><span id="waiting">正在布展</span><small id="waitCount"></small></div>
+ <progress id="bar" max="1"></progress>
+ <button class="bare" data-do="cancel">返回</button>
+</div>
+<dialog id="panel" tabindex="-1" aria-labelledby="modalTitle"><div id="inside"></div></dialog>
+<div id="toast" hidden role="status" aria-live="polite"></div>
+<noscript>请启用 JavaScript 或下载 4K 影片。</noscript>
+<script type="text/plain" id="effects">@@EFFECTS@@</script>
+<script type="text/plain" id="track">@@SCORE@@</script>
+<script type="text/plain" id="program">@@STAGE@@</script>
+<script type="application/json" id="atlases">@@ATLASES@@</script>
+<script type="application/json" id="stills">@@IMAGES@@</script>
+<script>@@PLAYER@@</script>
+</body>
+</html>

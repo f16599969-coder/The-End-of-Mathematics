@@ -1,0 +1,53 @@
+.change-language{display:inline-flex;align-items:center;justify-content:center;border:1px solid #ebca9470;border-radius:16em;font:600 .82rem/1 var(--body);min-height:2.28em;min-width:3.5em;padding:.18em .65em;color:var(--gold)}
+.change-language:hover{background:#221f1b}
+.change-language:focus-visible,.filmLinks a:focus-visible,.part:focus-visible,.rights:focus-visible{outline:2px solid #ffc97b;outline-offset:4px}
+#panel.filmFiles{width:min(94vw,43rem);max-height:89dvh}
+#panel.filmFiles .bottomBtns{margin:1rem 0}
+#panel.filmFiles .note{margin-top:.57rem}
+#fileTrouble{color:#f2b38a}
+.takeHome{border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:1.35rem 0;margin-top:1rem}
+.takeHome h3{font-size:1.22em;line-height:1.4}
+.takeHome h3 small{font:500 .8rem var(--body);color:var(--gold);letter-spacing:.08em;margin-left:.5em}
+.takeHome p{color:#e1dcd4;line-height:1.72;margin-top:.5em}
+.parts{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:.46em;margin:.9em 0}
+.part{border-radius:.38em;border:1px solid #eab78062;background:#c9934312;text-align:center;color:var(--gold);font-variant-numeric:tabular-nums;padding:.68rem 0}
+.part:hover{background:#ddaa6eb5;color:#fff}
+.filmLinks{display:flex;flex-wrap:wrap;gap:.8em 1.5em;font-size:.91em;color:var(--gold);margin-top:1.42em}
+.filmLinks a:hover{text-decoration:underline}
+html:lang(en){--serif:Georgia,"Times New Roman",serif}
+html:lang(en) .invitation h1{font:400 clamp(49px,min(6.75vw,11.73vh),209px)/1.08 var(--serif);letter-spacing:-.044em}
+html:lang(en) .invitation>p:first-of-type{font:italic 400 1.26rem/1.42 var(--serif);letter-spacing:.006em;color:#eadbc5}
+html:lang(en) .plates .desc,html:lang(en) .cover .desc{white-space:normal;letter-spacing:normal}
+html:lang(en) .cover .desc{gap:.46em;font-size:.947rem}
+html:lang(en) .cover .desc svg{display:none}
+html:lang(en) .cover{align-self:start}
+html:lang(en) .navbtn,html:lang(en) .mark{letter-spacing:0}
+html:lang(en) .pill{letter-spacing:normal}
+@media(max-width:980px){
+ html:lang(en) .navbtn span{display:none}
+ html:lang(en) .cover .desc{font-size:.86rem}
+ .mast nav{gap:1.14em}
+}
+@media (max-aspect-ratio:1/1),(max-width:780px){
+ .mast nav{gap:1.15vw}
+ .change-language{font-size:11px;min-height:30px;min-width:32px}
+ .floorhead{gap:.54rem}
+ .outline{padding-inline:.9em}
+ html:lang(en) .invitation h1{font-size:clamp(38px,11.9vw,87px);margin:.19em 0}
+ html:lang(en) .invitation>p:first-of-type{font-size:clamp(13px,3.55vw,22px);max-width:100%}
+ html:lang(en) .cover .desc{font-size:clamp(12px,2.36vw,15px);line-height:1.22}
+ html:lang(en) .entrance{gap:.64rem}
+ html:lang(en) .entrance .pill{padding-inline:.93em;gap:.39em}
+}
+@media(max-width:560px){
+ .mast nav{gap:3px}
+ .mast .navbtn,.mast .ico{min-width:30px;width:8.2vw}
+ .mast .navbtn{justify-content:center}
+ .parts{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .filmFiles .sheetTitle .cap{display:none}
+ html:lang(en) .floorhead b{min-width:2px}
+ html:lang(en) .floorhead .outline{font-size:12px}
+}
+@media(max-width:410px){.mast .mark .sigil{display:none}.floorhead .outline{padding-inline:.72em}}
+@media(max-width:357px){.mast .navbtn[data-do=photos]{display:none}.floorhead .outline svg{display:none}.entrance small{display:none}.mast nav{gap:1px}}
+@media(max-height:558px) and (orientation:landscape){html:lang(en) .invitation h1{font-size:9vh} html:lang(en) .invitation>p:first-of-type{font-size:3.5vh}}
