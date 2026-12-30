@@ -1,0 +1,9 @@
+/.work/
+/dist/
+/site/
+/node_modules/
+.DS_Store
+Thumbs.db
+*.mp4
+*.log
+*.bak
